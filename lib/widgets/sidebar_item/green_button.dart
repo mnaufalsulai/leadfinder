@@ -34,20 +34,25 @@ class _GreenButtonState extends State < GreenButton > {
             transform: Matrix4.translationValues(0, _isHovered ? -1.0 : 0, 0),
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 12),
-              decoration: BoxDecoration(
-                color: _isHovered ?
-                const Color(0xFF0AAA45): const Color(0xFF0BBB4F),
-                  borderRadius: BorderRadius.circular(8),
-                  boxShadow: _isHovered ?
-                  [
-                    BoxShadow(
-                      color: const Color(0xFF0BBB4F).withOpacity(0.1),
-                        blurRadius: 2,
-                        offset: const Offset(0, 4),
-                    )
-                  ] :
-                  [],
-              ),
+         decoration: BoxDecoration(
+ gradient: const LinearGradient(
+  colors: [
+    Color(0xFF00B045), // hijau tua di atas
+    Color(0xFF25D366), // hijau muda di bawah
+  ],
+  begin: Alignment.topCenter,    // ⬆️ mulai dari atas
+  end: Alignment.bottomCenter,   // ⬇️ berakhir di bawah
+),
+  borderRadius: BorderRadius.circular(8),
+  boxShadow: [
+    BoxShadow(
+      color: const Color(0xFF25D366).withOpacity(0.2),
+      blurRadius: 6,
+      offset: const Offset(0, 4),
+    ),
+  ],
+),
+
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

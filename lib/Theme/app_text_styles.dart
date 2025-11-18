@@ -3,13 +3,13 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTextStyles {
   static final bodyMedium = GoogleFonts.inter(
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w600,
     fontSize: 14,
     color: Colors.black87,
   );
 
   static final bodyLarge = GoogleFonts.inter(
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w600,
     fontSize: 16,
     color: Colors.black87,
   );

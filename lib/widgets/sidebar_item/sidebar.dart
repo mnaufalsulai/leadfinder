@@ -2,15 +2,10 @@ import 'package:flutter/material.dart';
 import 'sidebar_header.dart';
 import 'sidebar_item.dart';
 import 'sidebar_footer.dart';
-import '../../theme/app_text_styles.dart';
 import 'green_button.dart';
 import 'dart:math'
 as math;
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-
-
-
-
 
 class Sidebar extends StatefulWidget {
   const Sidebar({
@@ -34,7 +29,7 @@ class _SidebarState extends State < Sidebar > {
   Widget build(BuildContext context) {
     return Container(
       width: 270,
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 0),
         decoration: const BoxDecoration(
             color: Colors.white,
             border: Border(
@@ -44,91 +39,113 @@ class _SidebarState extends State < Sidebar > {
               ),
             ),
           ),
+
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SidebarHeader(),
-                const SizedBox(height: 20),
+                Divider(
+                  height: 0,
+                  thickness: 1,
+                  color: Color.fromARGB(255, 237, 237, 237),
+                ), // Divider
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 20),
+                          GreenButton(
+                            label: 'Create new campaign',
+                            onTap: () {
+                              print('Create campaign clicked!');
+                            },
+                          ),
+                      ],
+                    ),
+                ),
 
-                  GreenButton(
-                    label: 'Create new campaign',
-                    onTap: () {
-                      print('Create campaign clicked!');
-                    },
+
+                const SizedBox(height: 24),
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SidebarItem(
+                            icon: Transform.rotate(
+                              angle: math.pi / 2,
+                              child: const PhosphorIcon(
+                                PhosphorIconsRegular.squaresFour,
+                                size: 22,
+                              ),
+                            ),
+                            label: const Text('Dashboard'),
+                            active: _activeMenu == 'Dashboard',
+                            onTap: () => _setActive('Dashboard'),
+                            iconSize: 440, // ubah sesuai selera
+                          ),
+
+                          SidebarItem(
+                            icon: Transform.rotate(
+                              angle: 0,
+                              child: const PhosphorIcon(
+                                PhosphorIconsRegular.chats,
+                                size: 22,
+                              ),
+                            ),
+                            label: const Text('Chats'),
+                            active: _activeMenu == 'Chats',
+                            onTap: () => _setActive('Chats'),
+                          ),
+                          SidebarItem(
+                            icon: Transform.rotate(
+                              angle: 0,
+                              child: const PhosphorIcon(
+                                PhosphorIconsRegular.addressBook,
+
+                                size: 22,
+                              ),
+                            ),
+                            label: const Text('Contacts'),
+                            active: _activeMenu == 'Contacts',
+                            onTap: () => _setActive('Contacts'),
+                          ),
+                          SidebarItem(
+                            icon: const Icon(Icons.event_note_outlined),
+                              label: const Text('Events'),
+                              active: _activeMenu == 'Events',
+                              onTap: () => _setActive('Events'),
+                          ),
+                          SidebarItem(
+                            icon: const Icon(Icons.campaign_outlined),
+                               label: const Text('Campaigns'),
+                              active: _activeMenu == 'Campaigns',
+                              onTap: () => _setActive('Campaigns'),
+                          ),
+                          SidebarItem(
+                            icon: const Icon(Icons.calendar_today_outlined),
+                              label: const Text('Appointment'),
+                              active: _activeMenu == 'Appointment',
+                              onTap: () => _setActive('Appointment'),
+                          ),
+                          SidebarItem(
+                            icon: const Icon(Icons.phone_outlined),
+                              label: const Text('Phone Numbers'),
+                              active: _activeMenu == 'Phone Numbers',
+                              onTap: () => _setActive('Phone Numbers'),
+                          ),
+                        ],
+                      )
                   ),
 
-
-                  const SizedBox(height: 24),
-
-                    SidebarItem(
-                      icon: Transform.rotate(
-                        angle: math.pi / 2,
-                        child: const PhosphorIcon(
-                          PhosphorIconsLight.squaresFour,
-                          color: Colors.green,
-                          size: 22,
-                        ),
-                      ),
-                      label: 'Dashboard',
-                      active: _activeMenu == 'Dashboard',
-                      onTap: () => _setActive('Dashboard'),
-                      iconSize: 440, // ubah sesuai selera
-                    ),
-
-                    SidebarItem(
-                      icon: Transform.rotate(
-                        angle: 0,
-                        child: const PhosphorIcon(
-                          PhosphorIconsLight.chats,
-                          color: Colors.black87,
-                          size: 22,
-                        ),
-                      ),
-                        label: 'Chats',
-                        active: _activeMenu == 'Chats',
-                        onTap: () => _setActive('Chats'),
-                    ),
-                    SidebarItem(
-                       icon: Transform.rotate(
-                        angle: 0,
-                        child: const PhosphorIcon(
-                          PhosphorIconsLight.addressBook,
-                          color: Colors.black87,
-                          size: 22,
-                        ),
-                      ),
-                        label: 'Contacts',
-                        active: _activeMenu == 'Contacts',
-                        onTap: () => _setActive('Contacts'),
-                    ),
-                    SidebarItem(
-                      icon: const Icon(Icons.event_note_outlined),
-                        label: 'Events',
-                        active: _activeMenu == 'Events',
-                        onTap: () => _setActive('Events'),
-                    ),
-                    SidebarItem(
-                      icon: const Icon(Icons.campaign_outlined),
-                        label: 'Campaigns',
-                        active: _activeMenu == 'Campaigns',
-                        onTap: () => _setActive('Campaigns'),
-                    ),
-                    SidebarItem(
-                      icon: const Icon(Icons.calendar_today_outlined),
-                        label: 'Appointment',
-                        active: _activeMenu == 'Appointment',
-                        onTap: () => _setActive('Appointment'),
-                    ),
-                    SidebarItem(
-                      icon: const Icon(Icons.phone_outlined),
-                        label: 'Phone Numbers',
-                        active: _activeMenu == 'Phone Numbers',
-                        onTap: () => _setActive('Phone Numbers'),
-                    ),
-
-
-                    const Spacer(),
-                      const SidebarFooter(),
+                  const Spacer(),
+                    Divider(
+                      height: 0,
+                      thickness: 1,
+                      color: Color.fromARGB(255, 237, 237, 237),
+                    ), // Divider
+                    const SidebarFooter(),
             ],
           ),
     );

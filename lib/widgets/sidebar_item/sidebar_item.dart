@@ -3,10 +3,12 @@ import '../../theme/app_text_styles.dart';
 
 class SidebarItem extends StatefulWidget {
   final Widget icon;
-  final String label;
+  final Widget label; // bukan String
   final bool active;
   final VoidCallback? onTap; // ubah jadi nullable
   final double iconSize; // <— tambahkan properti baru
+  final Color? backgroundColor;
+  final Color? hoverColor;
 
   const SidebarItem({
     super.key,
@@ -15,6 +17,8 @@ class SidebarItem extends StatefulWidget {
     this.active = false,
     this.onTap,
     this.iconSize = 20.0, // <— default size
+    this.backgroundColor, // ✅ bisa dikirim dari luar
+    this.hoverColor,       // ✅ opsional, hover custom
   });
 
   @override
@@ -28,12 +32,13 @@ class _SidebarItemState extends State<SidebarItem> {
   Widget build(BuildContext context) {
     final bool isActive = widget.active;
     final bool isHovered = _isHovered;
-
-    final bgColor = isActive
-        ? const Color(0xFFF5F6F8)
-        : isHovered
-            ? const Color(0xFFF9FAFB)
-            : Colors.white;
+    
+    final bgColor = widget.backgroundColor ??
+        (isActive
+            ? const Color(0xFFF5F6F8)
+            : isHovered
+                ? (widget.hoverColor ?? const Color(0xFFF9FAFB))
+                : Colors.white);
 
     final iconColor = isActive || isHovered
         ? const Color(0xFF0BBB4F)
@@ -63,10 +68,11 @@ child: ListTile(
     ),
     child: widget.icon,
   ),
-  title: Text(
-    widget.label,
-    style: AppTextStyles.bodyMedium.copyWith(color: textColor),
-  ),
+  title: DefaultTextStyle.merge(
+  style: AppTextStyles.bodyMedium.copyWith(color: textColor),
+  child: widget.label,
+),
+
   contentPadding: const EdgeInsets.symmetric(horizontal: 12),
   dense: true,
 ),
